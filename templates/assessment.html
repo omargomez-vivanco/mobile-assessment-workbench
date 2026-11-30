@@ -1,0 +1,13 @@
+{# Retained for local Flask processes started before the shared workspace route. #}
+{% extends "index.html" %}
+{% set home = false %}
+{% set selected = 0 %}
+{% set legacy = namespace(findings=[]) %}
+{% if data.demo %}
+  {% set legacy.findings = [dict(title='Session token in logs', state=data.disposition)] %}
+{% endif %}
+{% for row in rows %}
+  {% set legacy.findings = legacy.findings + [dict(row, title=row.setting)] %}
+{% endfor %}
+{% set findings = legacy.findings %}
+{% set platforms = {'android': 'Android', 'ios': 'iOS'} %}

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block header %}{% endblock %}
+{% macro finding_link(finding, position) %}
+<li><a {% if position == selected %}aria-current="true"{% endif %}
+  href="{{ url_for('index', platform=data.platform, finding=position) if home else url_for('assessment', key=key, finding=position) }}">
+  <span title="{{ finding.setting|default(finding.title) }}">{{ {'usesCleartextTraffic': 'Cleartext traffic setting', 'debuggable': 'Debuggable build'}.get(finding.title, finding.title) }}</span>
+</a></li>
+{% endmacro %}
+{% block content %}
+<nav class="workspace-nav" aria-label="Assessment platform">
+  <div class="platform-tabs">
+    <a href="{{ url_for('index') }}" {% if data.platform == 'android' %}aria-current="page"{% endif %}>Android APK</a>
+    <a href="{{ url_for('index', platform='ios') }}" {% if data.platform == 'ios' %}aria-current="page"{% endif %}>iPhone IPA</a>
+  </div>
+  <div class="workspace-actions">
+    <a class="button secondary" href="{{ url_for('report', key=key) }}">Export report</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-title">
+    <h1>Mobile Assessment Workbench</h1>
+    <p>Professional Mobile Pentest Lab</p>
+  </div>
+  {% include "phone-art.html" %}
+</section>
+
+<section class="panel build-strip" aria-labelledby="build-heading">
+  <h2 id="build-heading">Build comparison</h2>
+  <form class="build-form" method="post" action="{{ url_for('import_builds') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="platform" value="{{ data.platform }}">
+    {% for role in roles %}
+    <label class="build-picker">
+      <span class="build-label">{{ role|title }}</span>
+      <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z M14 3v6h5"/></svg>
+      <span class="current-file" title="{{ data.builds[role].filename }}">{{ data.builds[role].filename }}</span>
+      <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v6h16v-6 M12 16V3 M7 8l5-5 5 5"/></svg>
+      <input type="file" aria-label="{{ role|title }} package" name="{{ role }}" accept="{{ '.apk' if data.platform == 'android' else '.ipa' }}" required>
+    </label>
+    {% endfor %}
+    <button>Compare builds</button>
+  </form>
+</section>
+
+<div class="workbench">
+  <aside class="panel finding-sidebar" aria-labelledby="findings-heading">
+    <div class="section-heading">
+      <h2 id="findings-heading">Findings</h2>
+      {% if data.demo %}<span class="demo-label">Synthetic demo</span>{% endif %}
+    </div>
+    {% if findings %}
+    {% if data.demo and data.platform == 'android' %}
+    {% set order = namespace(primary=[], remaining=[]) %}
+    {% for finding in findings %}
+      {% if finding.title in ['Session token in logs', 'usesCleartextTraffic', 'debuggable'] %}
+        {% set order.primary = order.primary + [(finding, loop.index0)] %}
+      {% else %}
+        {% set order.remaining = order.remaining + [(finding, loop.index0)] %}
+      {% endif %}
+    {% endfor %}
+    <ul class="finding-menu">
+      {% for title in ['Session token in logs', 'usesCleartextTraffic', 'debuggable'] %}
+        {% for finding, position in order.primary if finding.title == title %}{{ finding_link(finding, position) }}{% endfor %}
+      {% endfor %}
+    </ul>
+    {% if order.remaining %}
+    <details class="additional-findings" {% if selected in order.remaining|map(attribute=1)|list %}open{% endif %}>
+      <summary>More findings</summary>
+      <ul class="finding-menu">
+        {% for finding, position in order.remaining %}{{ finding_link(finding, position) }}{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% else %}
+    <ul class="finding-menu">
+      {% for finding in findings %}{{ finding_link(finding, loop.index0) }}{% endfor %}
+    </ul>
+    {% endif %}
+    {% else %}<p class="muted">No comparable settings were extracted.</p>{% endif %}
+  </aside>
+
+  <form class="panel finding-detail" method="post" action="{{ url_for('save', key=key) }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <input type="hidden" name="finding" value="{{ selected }}">
+    {% if home %}<input type="hidden" name="home" value="1">{% endif %}
+    {% set finding = findings[selected] if findings else none %}
+    <div class="section-heading finding-heading">
+      <h2>{{ {'usesCleartextTraffic': 'Cleartext traffic setting', 'debuggable': 'Debuggable build'}.get(finding.title, finding.title) if finding else 'Build evidence' }}</h2>
+      {% if finding %}<span class="state {{ finding.state|lower|replace(' ', '-') }}">{% if finding.state == 'Remediated' and data.retest_status == 'Passed' %}✓ Verified fixed{% else %}{{ finding.state }}{% endif %}</span>{% endif %}
+    </div>
+    {% if finding and finding.setting is defined %}
+    <h3>Metadata comparison</h3>
+    <p class="setting"><code>{{ finding.setting }}</code></p>
+    <dl class="finding-values">
+      <div><dt>Baseline · {{ data.builds.baseline.path }}</dt><dd>{{ finding.before }}</dd></div>
+      <div><dt>Retest · {{ data.builds.retest.path }}</dt><dd>{{ finding.after }}</dd></div>
+    </dl>
+    {% endif %}
+    <div class="grid terminal-grid">
+      {% for role in roles %}
+      {% set log = data.logs.get(role) %}
+      {% set marker = 'session_token=FAKE-DEMO-TOKEN-0000' if role == 'baseline' else 'scenario=sign-in result=success' %}
+      <section class="terminal">
+        <h3 {% if log %}title="{{ log.name }}"{% endif %}>{{ role|title }} log</h3>
+        <pre tabindex="0" aria-label="{{ role|title }} log excerpt">
+          {%- if log and data.demo and selected == 0 and log.name == data.platform ~ '-' ~ role ~ '.log' and marker in log.text -%}
+            {%- set prefix, excerpt, suffix = log.text.partition(marker) -%}
+            <span class="demo-log-context">{{ prefix }}</span>{{ excerpt }}<span class="demo-log-context">{{ suffix }}</span>
+          {%- else -%}
+            {{ log.text if log else 'No excerpt attached.' }}
+          {%- endif -%}
+        </pre>
+      </section>
+      {% endfor %}
+    </div>
+    <label class="note-label"><span>Analyst note</span>
+      <textarea name="notes" maxlength="8000" rows="3">{{ data.notes }}</textarea>
+    </label>
+    <div class="review-controls">
+      <details>
+        <summary>Full logs, build metadata, and review status</summary>
+        <div class="grid">
+          {% for role in roles %}
+          {% set build = data.builds[role] %}
+          <section class="attachment">
+            <h3>{{ role|title }}</h3>
+            <dl class="build-details">
+              <dt>App identifier</dt><dd>{{ build.identity or 'Unavailable' }}</dd>
+              <dt>Metadata source</dt><dd>{{ build.path }}</dd>
+              <dt>SHA-256</dt><dd>{{ build.sha256 }}</dd>
+            </dl>
+            {% if build.error %}<p class="notice">Unavailable. {{ build.error }}</p>{% endif %}
+            <label>Attach {{ role }} excerpt <input type="file" name="{{ role }}_log" accept=".txt,.log,text/plain"></label>
+            {% if data.logs.get(role) %}<label class="check"><input type="checkbox" name="remove_{{ role }}" value="1"> Remove current excerpt</label>{% endif %}
+          </section>
+          {% endfor %}
+          <label>Disposition
+            <select name="disposition">{% for option in dispositions %}<option{% if option == data.disposition %} selected{% endif %}>{{ option }}</option>{% endfor %}</select>
+          </label>
+          <label>Retest status
+            <select name="retest_status">{% for option in statuses %}<option{% if option == data.retest_status %} selected{% endif %}>{{ option }}</option>{% endfor %}</select>
+          </label>
+        </div>
+        <label>Remediation <textarea name="remediation" maxlength="8000" rows="3">{{ data.remediation }}</textarea></label>
+      </details>
+      <button class="secondary">Save review</button>
+    </div>
+  </form>
+</div>
+
+<details class="panel history" id="saved" open>
+  <summary>Saved assessments</summary>
+  {% if saved %}
+  <ul>
+    {% for saved_key, item in saved %}
+    <li><a href="{{ url_for('assessment', key=saved_key) }}">{{ item.builds.baseline.filename }} → {{ item.builds.retest.filename }}</a>
+      <span class="muted">{{ platforms[item.platform] }} · {{ item.retest_status }}{% if item.demo %} · Demo{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">Imported builds and demos will appear here.</p>{% endif %}
+</details>
+{% endblock %}

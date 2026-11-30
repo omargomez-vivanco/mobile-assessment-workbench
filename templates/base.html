@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mobile Assessment Workbench{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='workbench.css') }}">
+</head>
+<body>
+  {% block header %}<header class="top"><div class="shell">
+    <a href="{{ url_for('index') }}"><span class="prompt" aria-hidden="true">&gt;_</span> Mobile Assessment Workbench</a>
+    <span class="local"><span aria-hidden="true"></span>Local workspace</span>
+  </div></header>{% endblock %}
+  <main class="shell">
+    {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

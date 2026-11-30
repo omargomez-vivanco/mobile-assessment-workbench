@@ -1,0 +1,3 @@
+12:00:00 INFO scenario=sign-in result=success
+12:00:00 DEBUG session_token=FAKE-DEMO-TOKEN-0000
+12:00:01 INFO scenario=sign-in complete
