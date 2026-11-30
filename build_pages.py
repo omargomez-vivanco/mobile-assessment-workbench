@@ -1,5 +1,6 @@
 """Generate the GitHub Pages demo from the Flask templates and sample data."""
 
+import hashlib
 import shutil
 import sys
 from pathlib import Path
@@ -26,6 +27,8 @@ def build(output):
     (output / ".nojekyll").touch()
     shutil.copyfile(ROOT / "static" / "workbench.css", output / "workbench.css")
 
+    css_version = hashlib.sha256((output / "workbench.css").read_bytes()).hexdigest()[:12]
+
     with TemporaryDirectory() as temp:
         app = create_app(Path(temp) / "demo.sqlite3", static_demo=True)
         client = app.test_client()
@@ -34,7 +37,7 @@ def build(output):
             if endpoint == "index":
                 return page_name(**values)
             if endpoint == "static":
-                return values["filename"]
+                return f'{values["filename"]}?v={css_version}'
             if endpoint == "report":
                 return f"{platform}-report.md"
             raise ValueError(f"Unexpected static endpoint {endpoint}")
