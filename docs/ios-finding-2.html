@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile Assessment Workbench</title>
+  <link rel="stylesheet" href="workbench.css">
+</head>
+<body>
+
+  <main class="shell">
+
+
+<nav class="workspace-nav" aria-label="Assessment platform">
+  <div class="platform-tabs">
+    <a href="index.html" >Android APK</a>
+    <a href="ios.html" aria-current="page">iPhone IPA</a>
+  </div>
+  <div class="workspace-actions">
+    <a class="button secondary" href="ios-report.md" download>Export report</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-title">
+    <h1>Mobile Assessment Workbench</h1>
+    <p>Professional Mobile Pentest Lab</p>
+  </div>
+  <svg class="hero-artwork" viewBox="0 0 690 168" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <defs>
+    <g id="phone-chassis">
+      <rect x="8" y="6" width="138" height="232" rx="25" fill="#121613"/>
+      <rect x="4" y="3" width="138" height="232" rx="25"/>
+      <rect width="138" height="232" rx="25" fill="#101410"/>
+      <rect x="4" y="4" width="130" height="224" rx="22"/>
+      <rect x="8" y="8" width="122" height="216" rx="19" stroke-opacity=".52"/>
+      <path d="M12 28v42M12 83v21m114-61v71m0 17v28M141 37v44m0 7v17M144 114v28"/>
+      <path d="M14 52h15v33H14z M115 132h10v47h-10z M15 147h9v36h-9z" stroke-opacity=".57"/>
+      <g stroke-opacity=".68"><circle cx="16" cy="25" r="2"/><circle cx="121" cy="24" r="2"/><circle cx="17" cy="129" r="2.5"/><circle cx="121" cy="120" r="2"/><circle cx="120" cy="185" r="2.5"/></g>
+    </g>
+    <g id="phone-chip">
+      <rect width="29" height="25" rx="2" fill="#262a25"/>
+      <rect x="2" y="2" width="25" height="21" rx="1" stroke-opacity=".52"/>
+      <path d="M4 0v-3m5 3v-3m5 3v-3m5 3v-3m5 3v-3M4 25v3m5-3v3m5-3v3m5-3v3m5-3v3M0 5h-3m3 5h-3m3 5h-3m3 5h-3m32-15h3m-3 5h3m-3 5h3m-3 5h3" stroke-opacity=".72"/>
+    </g>
+    <g id="phone-lens">
+      <circle r="11"/><circle r="8.9"/><circle r="7" stroke-opacity=".55"/><path d="M-6 2a6 6 0 0 1 8-8" stroke-opacity=".65"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#8cba35" stroke-width=".65" opacity=".65">
+    <path d="M0 149h115l13-13h52l13-14h77M573 93h70l19-30h28M547 133h92l18 19h33"/>
+    <path d="M276 20h384M278 20v145" stroke="#696c57" stroke-dasharray="2 3"/>
+    <path d="M278 15v11m89-11v11m89-11v11m89-11v11m89-11v11M272 35h11m-11 28h11m-11 28h11m-11 28h11m-11 28h11" stroke="#696c57"/>
+  </g>
+  <g fill="#c3baaa" font-family="Consolas, monospace" font-size="8">
+    <text x="262" y="12">X 0000</text><text x="349" y="12">X 0512</text><text x="438" y="12">X 1024</text><text x="528" y="12">X 1536</text><text x="618" y="12">X 2048</text>
+    <text x="229" y="38">Y 0000</text><text x="229" y="66">Y 0256</text><text x="229" y="94">Y 0512</text><text x="229" y="122">Y 0768</text><text x="229" y="150">Y 1024</text>
+  </g>
+  <g fill="#a4ef33"><rect x="72" y="146" width="5" height="5"/><rect x="221" y="110" width="3" height="3"/><rect x="666" y="109" width="5" height="5"/></g>
+  <g fill="none" stroke="#cec7b5" stroke-width=".72" stroke-linejoin="round">
+    <g transform="translate(322 50) skewX(-25) skewY(-10) scale(.87 1)">
+      <use href="#phone-chassis"/>
+      <path d="M16 36q0-12 11-12h20v59H16z M52 16h51v12H61v22h-9z M32 86h29v18h43v-35h13v74h-10v51H34z" stroke-opacity=".64"/>
+      <use href="#phone-lens" x="31" y="39"/><use href="#phone-lens" x="31" y="64"/>
+      <circle cx="44" cy="19" r="3"/>
+      <use href="#phone-chip" x="73" y="43"/><use href="#phone-chip" x="65" y="93"/>
+      <rect x="47" y="127" width="49" height="62" rx="3" stroke-opacity=".65"/>
+      <path d="M59 53v19h-8v14m41-58v9h17v21h8m-59 20v9h23m22-13v12h9m-73 23v51m63-18v42m-60-63h56" stroke-opacity=".49"/>
+    </g>
+    <g transform="translate(483 36) skewX(-24) skewY(-4) scale(1.025 1)">
+      <use href="#phone-chassis"/>
+      <path d="M45 10h50v9H45z M55 13h18v2H55m28-2h6m-71 17h35v22H18z M19 58h20v24H19z M106 27h14v53h-14z M20 87h96v74H20z"/>
+      <use href="#phone-chip" x="64" y="28"/><use href="#phone-chip" x="64" y="60"/>
+      <rect x="25" y="93" width="86" height="58" rx="2" fill="#1f241e"/>
+      <path d="M26 102h84m-84 42h84M32 88v64m72-59v65M43 63h14v-8h18m22-11h10m-10 28h10m-54-31h9m-14 52v-8h18" stroke-opacity=".58"/>
+      <path d="M15 34h6m-6 6h6m-6 6h6m99 13h5m-5 6h5m-6 6h6m-9 24h9m-9 7h9m-9 7h9m-9 7h9m-8 7h8m-8 7h8" opacity=".7"/>
+    </g>
+  </g>
+</svg>
+<div class="hero-scanline" aria-hidden="true"></div>
+</section>
+
+<p class="notice">Public demo with sample builds. Install the Flask app to import packages and save reviews.</p>
+<section class="panel build-strip" aria-labelledby="build-heading">
+  <h2 id="build-heading">Build comparison</h2>
+  <div class="build-form">
+
+    <div class="build-picker">
+      <span class="build-label">Baseline</span>
+      <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z M14 3v6h5"/></svg>
+      <span class="current-file" title="ios-baseline.ipa">ios-baseline.ipa</span>
+
+    </div>
+
+    <div class="build-picker">
+      <span class="build-label">Retest</span>
+      <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z M14 3v6h5"/></svg>
+      <span class="current-file" title="ios-retest.ipa">ios-retest.ipa</span>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="workbench">
+  <aside class="panel finding-sidebar" aria-labelledby="findings-heading">
+    <div class="section-heading">
+      <h2 id="findings-heading">Findings</h2>
+      <span class="demo-label">Synthetic demo</span>
+    </div>
+
+
+    <ul class="finding-menu">
+
+<li><a
+  href="ios.html">
+  <span title="Session token in logs">Session token in logs</span>
+</a></li>
+
+<li><a
+  href="ios-finding-1.html">
+  <span title="/NSAppTransportSecurity/NSAllowsArbitraryLoads">NSAllowsArbitraryLoads</span>
+</a></li>
+
+<li><a aria-current="true"
+  href="ios-finding-2.html">
+  <span title="/NSMicrophoneUsageDescription">NSMicrophoneUsageDescription</span>
+</a></li>
+
+<li><a
+  href="ios-finding-3.html">
+  <span title="/NSAppTransportSecurity">NSAppTransportSecurity</span>
+</a></li>
+
+<li><a
+  href="ios-finding-4.html">
+  <span title="/NSAppTransportSecurity/NSAllowsArbitraryLoadsForMedia">NSAllowsArbitraryLoadsForMedia</span>
+</a></li>
+
+<li><a
+  href="ios-finding-5.html">
+  <span title="/NSAppTransportSecurity/NSAllowsArbitraryLoadsInWebContent">NSAllowsArbitraryLoadsInWebContent</span>
+</a></li>
+
+<li><a
+  href="ios-finding-6.html">
+  <span title="/NSAppTransportSecurity/NSAllowsLocalNetworking">NSAllowsLocalNetworking</span>
+</a></li>
+
+<li><a
+  href="ios-finding-7.html">
+  <span title="/NSAppTransportSecurity/NSExceptionDomains">NSExceptionDomains</span>
+</a></li>
+
+<li><a
+  href="ios-finding-8.html">
+  <span title="/NSCameraUsageDescription">NSCameraUsageDescription</span>
+</a></li>
+
+    </ul>
+
+
+  </aside>
+
+  <section class="panel finding-detail">
+
+    <div class="section-heading finding-heading">
+      <h2>NSMicrophoneUsageDescription</h2>
+      <span class="state removed">Removed</span>
+    </div>
+
+    <h3>Metadata comparison</h3>
+    <p class="setting"><code>/NSMicrophoneUsageDescription</code></p>
+    <dl class="finding-values">
+      <div><dt>Baseline · Payload/Synthetic.app/Info.plist</dt><dd>Record a demo note.</dd></div>
+      <div><dt>Retest · Payload/Synthetic.app/Info.plist</dt><dd>Not declared</dd></div>
+    </dl>
+
+    <div class="grid terminal-grid">
+
+
+
+      <section class="terminal">
+        <h3 title="ios-baseline.log">Baseline log</h3>
+        <pre tabindex="0" aria-label="Baseline log excerpt">12:00:00 INFO scenario=sign-in result=success
+12:00:00 DEBUG session_token=FAKE-DEMO-TOKEN-0000
+12:00:01 INFO scenario=sign-in complete
+</pre>
+      </section>
+
+
+
+      <section class="terminal">
+        <h3 title="ios-retest.log">Retest log</h3>
+        <pre tabindex="0" aria-label="Retest log excerpt">12:00:00 INFO scenario=sign-in result=success
+12:00:01 INFO scenario=sign-in complete
+</pre>
+      </section>
+
+    </div>
+    <label class="note-label"><span>Analyst note</span>
+      <textarea name="notes" maxlength="8000" readonly rows="3">Synthetic sign-in scenario. The baseline excerpt contains a fake session token. The matching retest excerpt has no token line.</textarea>
+    </label>
+    <div class="review-controls">
+      <details>
+        <summary>Full logs, build metadata, and review status</summary>
+        <div class="grid">
+
+
+          <section class="attachment">
+            <h3>Baseline</h3>
+            <dl class="build-details">
+              <dt>App identifier</dt><dd>example.synthetic.review</dd>
+              <dt>Metadata source</dt><dd>Payload/Synthetic.app/Info.plist</dd>
+              <dt>SHA-256</dt><dd>ef3f2619ee7312298f67d72751eb9f9af30eda8fac7712511dac6147ad84a518</dd>
+            </dl>
+
+
+          </section>
+
+
+          <section class="attachment">
+            <h3>Retest</h3>
+            <dl class="build-details">
+              <dt>App identifier</dt><dd>example.synthetic.review</dd>
+              <dt>Metadata source</dt><dd>Payload/Synthetic.app/Info.plist</dd>
+              <dt>SHA-256</dt><dd>91f873dd8c4462ad3713767708d4fd7ec1f7199c5ab97e54aeff09b323f1f2e2</dd>
+            </dl>
+
+
+          </section>
+
+          <label>Disposition
+            <select disabled name="disposition"><option>Open</option><option>Accepted risk</option><option selected>Remediated</option><option>Informational</option></select>
+          </label>
+          <label>Retest status
+            <select disabled name="retest_status"><option>Pending</option><option selected>Passed</option><option>Failed</option><option>Inconclusive</option></select>
+          </label>
+        </div>
+        <label>Remediation <textarea name="remediation" maxlength="8000" readonly rows="3">Remove session-token values from diagnostic logs.</textarea></label>
+      </details>
+
+    </div>
+  </section>
+</div>
+
+
+
+  </main>
+</body>
+</html>

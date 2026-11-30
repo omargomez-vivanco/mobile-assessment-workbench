@@ -22,7 +22,7 @@ DISPOSITIONS = ("Open", "Accepted risk", "Remediated", "Informational")
 STATUSES = ("Pending", "Passed", "Failed", "Inconclusive")
 
 
-def create_app(database=None):
+def create_app(database=None, *, static_demo=False):
     app = Flask(__name__)
     app.config.update(
         SECRET_KEY=secrets.token_bytes(32),
@@ -100,7 +100,7 @@ def create_app(database=None):
         return render_template(
             "index.html", saved=saved, platforms=PLATFORMS, data=data, key=key, home=home,
             findings=findings, selected=selected, revision=revision, roles=ROLES,
-            dispositions=DISPOSITIONS, statuses=STATUSES)
+            dispositions=DISPOSITIONS, statuses=STATUSES, static_demo=static_demo)
 
     @app.context_processor
     def security_token():
